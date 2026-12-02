@@ -25,7 +25,7 @@ def main() -> None:
         raise SystemExit("refusing to write blank or padded output")
     if "\n" in text or "\r" in text:
         raise SystemExit("refusing to write multi-line output")
-    if text.count(".") > 1:
+    if sum(text.count(t) for t in ".!?") > 1:
         raise SystemExit("refusing to write more than one sentence")
     if not 1 <= len(text) <= 280:
         raise SystemExit(f"output length {len(text)} outside 1-280 chars")
